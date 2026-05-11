@@ -7,14 +7,15 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-    <!-- Chosen Palette: Executive Stone & Emerald (Stone 50/100, Emerald 700/800 for success/action, Amber 600 for attention) -->
-    <!-- Application Structure Plan: A tabbed SPA dashboard designed for an executive (CTO/Architect). It segments complex research into actionable modules: Executive Summary, Storytelling Mechanics, Algorithm & Psychology, Systems & Scale, and a 30-Day Roadmap. This non-linear structure allows the user to quickly access the specific strategic pillar they need, utilizing interactive components to reveal granular tactics without overwhelming the primary view. -->
+    <!-- Chosen Palette: Executive Stone & Emerald (Stone 50/100, Emerald 700/800 for success/action, Amber 600 for attention, Blue 600 for data) -->
+    <!-- Application Structure Plan: A tabbed SPA dashboard designed for an executive (CTO/Architect). It segments complex research into actionable modules: Executive Summary, Storytelling Mechanics, Algorithm & Psychology, Systems & Scale, Execution & Timing (NEW), and a 30-Day Roadmap. This non-linear structure allows Lambert to quickly access the specific strategic pillar needed, utilizing interactive components to reveal granular tactics without overwhelming the primary view. -->
     <!-- Visualization & Content Choices: 
          1. Doughnut Chart (Chart.js): Shows optimal CTO content mix. Goal: Inform on strategy allocation.
          2. Bar Chart (Chart.js): Illustrates algorithm engagement weighting. Goal: Compare metric value.
          3. Line Chart (Chart.js): Displays content lifespan. Goal: Show temporal impact of formats.
-         4. Interactive Framework Tabs (Vanilla JS): Reveals narrative structures (PAS, BAB) with tech examples. Goal: Organize and educate without clutter.
-         5. CSS Grid Roadmap (Tailwind): 30-day plan. Goal: Actionable timeline. 
+         4. Radar Chart (Chart.js): Displays optimal posting times. Goal: Visualize temporal engagement density for tech audiences.
+         5. Interactive Framework Tabs (Vanilla JS): Reveals narrative structures with tech examples. Goal: Organize and educate without clutter.
+         6. CSS Grid Roadmap (Tailwind): 30-day plan. Goal: Actionable timeline. 
          All visualizations use Canvas/HTML/CSS to comply with NO SVG/Mermaid constraints. -->
     <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
 
@@ -65,6 +66,7 @@
       }
       .custom-scrollbar::-webkit-scrollbar {
         width: 6px;
+        height: 6px;
       }
       .custom-scrollbar::-webkit-scrollbar-track {
         background: #f5f5f4;
@@ -72,6 +74,10 @@
       .custom-scrollbar::-webkit-scrollbar-thumb {
         background: #d6d3d1;
         border-radius: 4px;
+      }
+
+      .code-block {
+        font-family: "Courier New", Courier, monospace;
       }
     </style>
   </head>
@@ -82,41 +88,45 @@
           <div class="flex items-center">
             <span class="text-2xl mr-2">&#120143;</span>
             <span class="font-bold text-xl tracking-tight text-stone-900"
-              >Executive Playbook</span
+              >CTO/Architect Playbook</span
             >
           </div>
-          <div
-            class="hidden md:flex space-x-8 overflow-x-auto custom-scrollbar"
-          >
+          <div class="flex space-x-6 overflow-x-auto custom-scrollbar">
             <button
-              class="nav-btn active text-stone-500 hover:text-stone-900 px-1 py-5 text-sm font-medium transition-colors"
+              class="nav-btn active text-stone-500 hover:text-stone-900 px-1 py-5 text-sm font-medium transition-colors whitespace-nowrap"
               data-target="summary"
             >
               Overview
             </button>
             <button
-              class="nav-btn text-stone-500 hover:text-stone-900 px-1 py-5 text-sm font-medium transition-colors"
+              class="nav-btn text-stone-500 hover:text-stone-900 px-1 py-5 text-sm font-medium transition-colors whitespace-nowrap"
               data-target="storytelling"
             >
-              Storytelling Mechanics
+              Storytelling
             </button>
             <button
-              class="nav-btn text-stone-500 hover:text-stone-900 px-1 py-5 text-sm font-medium transition-colors"
+              class="nav-btn text-stone-500 hover:text-stone-900 px-1 py-5 text-sm font-medium transition-colors whitespace-nowrap"
+              data-target="execution"
+            >
+              Execution & Timing
+            </button>
+            <button
+              class="nav-btn text-stone-500 hover:text-stone-900 px-1 py-5 text-sm font-medium transition-colors whitespace-nowrap"
               data-target="psychology"
             >
-              Algo & Psychology
+              Psychology
             </button>
             <button
-              class="nav-btn text-stone-500 hover:text-stone-900 px-1 py-5 text-sm font-medium transition-colors"
+              class="nav-btn text-stone-500 hover:text-stone-900 px-1 py-5 text-sm font-medium transition-colors whitespace-nowrap"
               data-target="scale"
             >
-              Systems & Scale
+              Scale
             </button>
             <button
-              class="nav-btn text-stone-500 hover:text-stone-900 px-1 py-5 text-sm font-medium transition-colors"
+              class="nav-btn text-stone-500 hover:text-stone-900 px-1 py-5 text-sm font-medium transition-colors whitespace-nowrap"
               data-target="roadmap"
             >
-              30-Day Roadmap
+              Roadmap
             </button>
           </div>
         </div>
@@ -124,16 +134,17 @@
     </nav>
 
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <!-- OVERVIEW SECTION -->
       <section id="summary" class="tab-content active">
         <div class="mb-8">
           <h1 class="text-3xl font-extrabold text-stone-900 mb-2">
             Architecting Authority on X
           </h1>
           <p class="text-lg text-stone-600">
-            This section provides a high-level overview of the strategic content
-            mix required for technical leaders to build a high-leverage
-            audience. It establishes the baseline allocation of effort across
-            different content pillars.
+            Lambert, this section provides a high-level overview of the
+            strategic content mix required for a technical leader to build a
+            high-leverage audience. It establishes your baseline allocation of
+            effort.
           </p>
         </div>
 
@@ -163,12 +174,10 @@
                 The Executive Mandate
               </h3>
               <p class="text-emerald-800 text-sm leading-relaxed">
-                For a CTO or Architect, audience building is not about vanity
-                metrics. It is an engineering challenge. It requires
+                Audience building is an engineering challenge. It requires
                 systematically translating complex architectural decisions,
                 leadership frameworks, and contrarian technical views into
-                scalable, high-signal digital assets. This playbook
-                operationalizes that process.
+                scalable, high-signal digital assets.
               </p>
             </div>
 
@@ -183,8 +192,7 @@
                     <strong class="text-sm block">Signal Over Noise</strong>
                     <span class="text-xs text-stone-500"
                       >Focus on proprietary insights derived from actual
-                      engineering leadership experience, not generic
-                      motivational quotes.</span
+                      engineering leadership, not generic tech news.</span
                     >
                   </div>
                 </li>
@@ -206,7 +214,7 @@
                     >
                     <span class="text-xs text-stone-500"
                       >Every post is an asset that works for you 24/7,
-                      attracting talent, deal flow, and peer recognition.</span
+                      attracting talent and peer recognition.</span
                     >
                   </div>
                 </li>
@@ -216,16 +224,15 @@
         </div>
       </section>
 
+      <!-- STORYTELLING SECTION -->
       <section id="storytelling" class="tab-content">
         <div class="mb-8">
           <h1 class="text-3xl font-extrabold text-stone-900 mb-2">
             The Art of Technical Storytelling
           </h1>
           <p class="text-lg text-stone-600">
-            Here we deconstruct how to make highly technical or architectural
-            concepts accessible and compelling. This section provides
-            interactive templates for narrative frameworks and structural hook
-            engineering.
+            How to make highly technical or architectural concepts accessible
+            and compelling. Select a framework below to see it in action.
           </p>
         </div>
 
@@ -234,10 +241,6 @@
             class="lg:col-span-2 bg-white p-6 rounded-xl border border-stone-200 shadow-sm"
           >
             <h2 class="text-xl font-bold mb-4">Framework Translation Engine</h2>
-            <p class="text-sm text-stone-500 mb-4">
-              Select a proven narrative framework to see how it translates
-              complex engineering concepts into highly engaging X content.
-            </p>
 
             <div class="flex space-x-2 border-b border-stone-200 mb-6">
               <button
@@ -250,16 +253,17 @@
                 class="framework-tab px-4 py-2 text-sm font-medium text-stone-500 hover:text-stone-800"
                 data-fw="pas"
               >
-                Problem-Agitate-Solve (PAS)
+                Problem-Agitate-Solve
               </button>
               <button
                 class="framework-tab px-4 py-2 text-sm font-medium text-stone-500 hover:text-stone-800"
                 data-fw="hero"
               >
-                Hero's Journey (Micro)
+                The Micro-Hero's Journey
               </button>
             </div>
 
+            <!-- BAB Content -->
             <div id="fw-bab" class="framework-content block">
               <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                 <div class="bg-stone-50 p-4 rounded border border-stone-200">
@@ -268,8 +272,7 @@
                     >Before</span
                   >
                   <p class="text-sm text-stone-700">
-                    Describe the painful, relatable current state of the
-                    architecture or team.
+                    The painful, relatable current state of the architecture.
                   </p>
                 </div>
                 <div class="bg-stone-50 p-4 rounded border border-stone-200">
@@ -278,8 +281,7 @@
                     >After</span
                   >
                   <p class="text-sm text-stone-700">
-                    Paint the picture of the optimized, high-performing future
-                    state.
+                    The optimized, high-performing future state.
                   </p>
                 </div>
                 <div class="bg-stone-50 p-4 rounded border border-stone-200">
@@ -288,8 +290,7 @@
                     >Bridge</span
                   >
                   <p class="text-sm text-stone-700">
-                    The specific technical decision or process change that
-                    connected them.
+                    The technical decision that connected them.
                   </p>
                 </div>
               </div>
@@ -304,13 +305,13 @@
                 Today? 3-minute atomic deployments. Zero downtime. Developer
                 velocity up 300%. <span class="text-slate-400">(After)</span
                 ><br /><br />
-                We didn't just containerize. We fundamentally decoupled state
-                from compute. Here is the 5-step blueprint we used:
-                <span class="text-slate-400">(Bridge / Hook)</span><br />
-                &#128071;
+                We didn't just containerize. We decoupled state from compute.
+                Here is the 5-step blueprint:
+                <span class="text-slate-400">(Bridge)</span> &#128071;
               </div>
             </div>
 
+            <!-- PAS Content -->
             <div id="fw-pas" class="framework-content hidden">
               <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                 <div class="bg-stone-50 p-4 rounded border border-stone-200">
@@ -319,8 +320,7 @@
                     >Problem</span
                   >
                   <p class="text-sm text-stone-700">
-                    Identify a specific, acute technical or organizational
-                    issue.
+                    Identify an acute technical issue.
                   </p>
                 </div>
                 <div class="bg-stone-50 p-4 rounded border border-stone-200">
@@ -329,8 +329,7 @@
                     >Agitate</span
                   >
                   <p class="text-sm text-stone-700">
-                    Highlight the cascading negative effects of ignoring this
-                    problem.
+                    Highlight cascading negative effects.
                   </p>
                 </div>
                 <div class="bg-stone-50 p-4 rounded border border-stone-200">
@@ -339,7 +338,7 @@
                     >Solve</span
                   >
                   <p class="text-sm text-stone-700">
-                    Provide your architectural solution or mental model.
+                    Provide your architectural mental model.
                   </p>
                 </div>
               </div>
@@ -350,27 +349,25 @@
                 ><br /><br />
                 Microservices are killing your startup's momentum.
                 <span class="text-slate-400">(Problem)</span><br /><br />
-                You thought you were buying scalability. Instead, you bought
-                distributed tracing nightmares, cascading failures, and a
-                $20k/mo AWS bill for 500 daily active users.
+                You thought you bought scalability. Instead, you bought
+                distributed tracing nightmares and a massive AWS bill.
                 <span class="text-slate-400">(Agitate)</span><br /><br />
-                Start with a modular monolith. Extract services only when
-                organizational scale demands it. Here is the exact threshold to
-                look for: <span class="text-slate-400">(Solve / Hook)</span
-                ><br />
-                &#128071;
+                Start with a modular monolith. Extract services only when scale
+                demands it. Here is the threshold to watch:
+                <span class="text-slate-400">(Solve)</span> &#128071;
               </div>
             </div>
 
+            <!-- Hero Content -->
             <div id="fw-hero" class="framework-content hidden">
               <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                 <div class="bg-stone-50 p-4 rounded border border-stone-200">
                   <span
                     class="text-xs font-bold uppercase text-stone-400 mb-1 block"
-                    >Call / Challenge</span
+                    >Challenge</span
                   >
                   <p class="text-sm text-stone-700">
-                    The ambitious technical goal or sudden massive failure.
+                    The ambitious goal or massive failure.
                   </p>
                 </div>
                 <div class="bg-stone-50 p-4 rounded border border-stone-200">
@@ -379,17 +376,16 @@
                     >The Abyss</span
                   >
                   <p class="text-sm text-stone-700">
-                    The moment of peak difficulty, vulnerability, and learning.
+                    Peak difficulty and vulnerability.
                   </p>
                 </div>
                 <div class="bg-stone-50 p-4 rounded border border-stone-200">
                   <span
                     class="text-xs font-bold uppercase text-emerald-600 mb-1 block"
-                    >Transformation</span
+                    >Transform</span
                   >
                   <p class="text-sm text-stone-700">
-                    The new system or wisdom gained, shared as actionable
-                    advice.
+                    The new system or wisdom gained.
                   </p>
                 </div>
               </div>
@@ -398,17 +394,14 @@
               >
                 <span class="text-emerald-400">// Example: Post-Mortem</span
                 ><br /><br />
-                In 2021, I accidentally dropped the production database for a
-                Series B fintech.
-                <span class="text-slate-400">(Challenge/Hook)</span><br /><br />
+                In 2021, I accidentally dropped the prod DB for a fintech.
+                <span class="text-slate-400">(Challenge)</span><br /><br />
                 It was 2 AM. Backups hadn't run in 48 hours. I thought my career
-                was over. The next 12 hours were the hardest of my professional
-                life. <span class="text-slate-400">(Abyss)</span><br /><br />
-                We recovered the data, but the real fix wasn't technical—it was
-                cultural. Here are 3 engineering safeguards every CTO must
-                enforce today to prevent this:
-                <span class="text-slate-400">(Transformation)</span><br />
-                &#128071;
+                was over. The next 12 hours were brutal.
+                <span class="text-slate-400">(Abyss)</span><br /><br />
+                We recovered the data, but the fix was cultural. Here are 3
+                engineering safeguards every CTO must enforce:
+                <span class="text-slate-400">(Transform)</span> &#128071;
               </div>
             </div>
           </div>
@@ -417,26 +410,23 @@
             class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm flex flex-col justify-between"
           >
             <div>
-              <h2 class="text-xl font-bold mb-4">
-                Anatomy of a "Scroll-Stopping" Hook
-              </h2>
+              <h2 class="text-xl font-bold mb-4">Anatomy of a Hook</h2>
               <p class="text-sm text-stone-500 mb-4">
-                The algorithmic priority is Dwell Time. If the first 140
-                characters fail, the thread dies.
+                If the first 140 characters fail, the thread dies.
               </p>
 
               <div class="space-y-4">
                 <div class="p-3 bg-stone-50 rounded border border-stone-200">
                   <strong class="text-sm text-stone-800 block mb-1"
-                    >1. The Bold Claim (Credibility)</strong
+                    >1. Bold Claim (Credibility)</strong
                   >
                   <span class="text-xs text-stone-600"
-                    >"90% of engineering managers fail at..."</span
+                    >"90% of engineering managers fail..."</span
                   >
                 </div>
                 <div class="p-3 bg-stone-50 rounded border border-stone-200">
                   <strong class="text-sm text-stone-800 block mb-1"
-                    >2. The Metric / Timeframe (Specificity)</strong
+                    >2. Specificity (Time/Metric)</strong
                   >
                   <span class="text-xs text-stone-600"
                     >"...in their first 6 months."</span
@@ -444,38 +434,165 @@
                 </div>
                 <div class="p-3 bg-stone-50 rounded border border-stone-200">
                   <strong class="text-sm text-stone-800 block mb-1"
-                    >3. The Open Loop (Curiosity)</strong
+                    >3. Open Loop (Curiosity)</strong
                   >
                   <span class="text-xs text-stone-600"
-                    >"I've interviewed 200+ EMs. They all lack this 1 specific
+                    >"I've interviewed 200+ EMs. They all lack this 1
                     framework:"</span
                   >
                 </div>
               </div>
             </div>
-            <div class="mt-6 pt-4 border-t border-stone-200">
-              <span
-                class="text-xs font-bold text-amber-600 uppercase tracking-wide"
-                >Pro-Tip</span
-              >
-              <p class="text-sm text-stone-700 mt-1">
-                Avoid formatting hooks as questions. Statements drive higher
-                cognitive friction and forced engagement.
-              </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXECUTION & TIMING SECTION (NEW) -->
+      <section id="execution" class="tab-content">
+        <div class="mb-8">
+          <h1 class="text-3xl font-extrabold text-stone-900 mb-2">
+            Execution & Timing
+          </h1>
+          <p class="text-lg text-stone-600">
+            A great architectural insight is useless if deployed poorly. This
+            section breaks down exactly <em>when</em> to post for a tech
+            audience and the formatting rules that ensure high readability.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+          <!-- Timing Chart -->
+          <div
+            class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm"
+          >
+            <h2 class="text-xl font-bold mb-2">
+              Optimal Posting Windows (Tech/B2B)
+            </h2>
+            <p class="text-sm text-stone-500 mb-4">
+              Engineers and tech leaders check X during transition periods.
+              Avoid posting deep technical threads during peak coding hours (10
+              AM - 3 PM).
+            </p>
+            <div class="chart-container h-[300px]">
+              <canvas id="timingChart"></canvas>
+            </div>
+            <div class="mt-4 grid grid-cols-2 gap-4">
+              <div class="bg-stone-50 p-3 rounded border border-stone-200">
+                <strong class="text-sm text-blue-700 block"
+                  >&#128337; The Morning Commute (8am - 9am)</strong
+                >
+                <span class="text-xs text-stone-600"
+                  >Best for: Short contrarian takes and industry news
+                  commentary. High mobile usage.</span
+                >
+              </div>
+              <div class="bg-stone-50 p-3 rounded border border-stone-200">
+                <strong class="text-sm text-emerald-700 block"
+                  >&#128347; Sunday Evening (7pm - 9pm)</strong
+                >
+                <span class="text-xs text-stone-600"
+                  >Best for: Deep, multi-part architectural threads. Leaders are
+                  prepping for the week.</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Formatting Playbook -->
+          <div
+            class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm"
+          >
+            <h2 class="text-xl font-bold mb-4">
+              The Whitespace Protocol (How to Format)
+            </h2>
+            <p class="text-sm text-stone-500 mb-6">
+              Over 80% of X users are on mobile. Walls of text cause immediate
+              scrolling. You must engineer your posts for visual scanning.
+            </p>
+
+            <div class="space-y-6">
+              <!-- Bad vs Good Example -->
+              <div class="grid grid-cols-2 gap-4">
+                <div
+                  class="border border-red-200 rounded-lg p-4 bg-red-50 relative"
+                >
+                  <span
+                    class="absolute -top-3 left-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded shadow"
+                    >&#10007; Poor Execution</span
+                  >
+                  <p class="text-xs text-stone-800 mt-2">
+                    When building distributed systems you have to ensure that
+                    your caching layer is optimized, otherwise you will hit rate
+                    limits on your database very quickly. I recommend using
+                    Redis because it has great persistence options and pub/sub
+                    capabilities that help microservices communicate. It took us
+                    weeks to figure this out.
+                  </p>
+                </div>
+                <div
+                  class="border border-emerald-200 rounded-lg p-4 bg-emerald-50 relative"
+                >
+                  <span
+                    class="absolute -top-3 left-3 bg-emerald-500 text-white text-xs font-bold px-2 py-1 rounded shadow"
+                    >&#10003; High Execution</span
+                  >
+                  <p class="text-xs text-stone-800 mt-2">
+                    Distributed systems live or die by their caching layer.<br /><br />Without
+                    optimization, your DB will hit rate limits instantly.<br /><br />The
+                    fix: Redis.<br /><br />• Built-in persistence<br />• Pub/Sub
+                    for microservices<br />• Sub-millisecond latency<br /><br />Don't
+                    learn this the hard way.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Tactical Checklist -->
+              <div>
+                <h3 class="font-bold text-stone-900 mb-2">
+                  Tactical Execution Rules:
+                </h3>
+                <ul class="space-y-2 text-sm text-stone-700">
+                  <li class="flex items-start">
+                    <span class="text-emerald-600 mr-2">&#9632;</span>
+                    <strong>The 2-Line Rule:</strong> No paragraph should exceed
+                    two lines on a mobile screen. Hit 'Enter' twice after every
+                    thought.
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-emerald-600 mr-2">&#9632;</span>
+                    <strong>List Formats:</strong> Use bullet points (•) or
+                    numbered lists for any sequence greater than two items.
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-emerald-600 mr-2">&#9632;</span>
+                    <strong>Threading Native vs Tooling:</strong> If scheduling
+                    a thread via Typefully/Hypefury, ensure the first post has
+                    an image. If posting natively, use the `+` button to link
+                    tweets so the algorithm groups them instantly.
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-emerald-600 mr-2">&#9632;</span>
+                    <strong>The "Read More" Trigger:</strong> Position your
+                    strongest hook right before the algorithm truncates the text
+                    (usually around the 4th line), forcing the user to click to
+                    expand.
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
+      <!-- PSYCHOLOGY SECTION -->
       <section id="psychology" class="tab-content">
         <div class="mb-8">
           <h1 class="text-3xl font-extrabold text-stone-900 mb-2">
-            Algorithm Mechanics & Audience Psychology
+            Algorithm & Psychology
           </h1>
           <p class="text-lg text-stone-600">
-            This section decodes the current X algorithmic priorities and the
-            underlying psychological triggers that drive user actions.
-            Understand why people share technical content.
+            Decoding current algorithmic priorities and the emotional triggers
+            that drive users to share technical content.
           </p>
         </div>
 
@@ -487,9 +604,8 @@
               Engagement Weighting (Estimated)
             </h2>
             <p class="text-sm text-stone-500 mb-6">
-              The algorithm treats different actions as varying signals of
-              quality. Passive likes are low signal; active replies and
-              bookmarks are high signal.
+              Passive likes are low signal; active replies and bookmarks push
+              your content to the "For You" timeline.
             </p>
             <div class="chart-container">
               <canvas id="algoChart"></canvas>
@@ -498,7 +614,7 @@
 
           <div class="space-y-4">
             <div
-              class="bg-white p-5 rounded-xl border-l-4 border-emerald-500 shadow-sm transition hover:shadow-md cursor-pointer"
+              class="bg-white p-5 rounded-xl border-l-4 border-emerald-500 shadow-sm"
             >
               <div class="flex items-center mb-2">
                 <span class="text-xl mr-2">&#12816C;</span>
@@ -507,124 +623,97 @@
                 </h3>
               </div>
               <p class="text-sm text-stone-600">
-                <strong>Psychology:</strong> Users reply to defend a tribe,
-                correct perceived inaccuracies, or seek direct validation from
-                the creator. <br /><br /><strong>Tactic:</strong> End threads
-                with a polarized technical stance (e.g., "GraphQL is
-                over-engineered for 90% of use cases. Change my mind.")
+                Users reply to defend a methodology or correct inaccuracies.
+                <br /><strong>Tactic:</strong> End with a polarized stance
+                (e.g., "GraphQL is over-engineered for 90% of use cases.
+                Thoughts?")
               </p>
             </div>
 
             <div
-              class="bg-white p-5 rounded-xl border-l-4 border-blue-500 shadow-sm transition hover:shadow-md cursor-pointer"
+              class="bg-white p-5 rounded-xl border-l-4 border-blue-500 shadow-sm"
             >
               <div class="flex items-center mb-2">
                 <span class="text-xl mr-2">&#128257;</span>
-                <h3 class="font-bold text-lg">
-                  Reposts = Identity & Virtue Signaling
-                </h3>
+                <h3 class="font-bold text-lg">Reposts = Virtue Signaling</h3>
               </div>
               <p class="text-sm text-stone-600">
-                <strong>Psychology:</strong> "If I share this smart
-                architectural breakdown, my network will perceive me as smart."
-                <br /><br /><strong>Tactic:</strong> Create highly visual,
-                structured summaries (bullet points, clear mental models) that
-                serve as badges of intellect for the sharer.
+                "If I share this smart breakdown, my network thinks I'm smart."
+                <br /><strong>Tactic:</strong> Create highly structured
+                summaries or visual models that serve as intellectual badges.
               </p>
             </div>
 
             <div
-              class="bg-white p-5 rounded-xl border-l-4 border-amber-500 shadow-sm transition hover:shadow-md cursor-pointer"
+              class="bg-white p-5 rounded-xl border-l-4 border-amber-500 shadow-sm"
             >
               <div class="flex items-center mb-2">
                 <span class="text-xl mr-2">&#128209;</span>
                 <h3 class="font-bold text-lg">Bookmarks = High Utility</h3>
               </div>
               <p class="text-sm text-stone-600">
-                <strong>Psychology:</strong> "This is too dense to consume now,
-                but extremely valuable for my actual job." <br /><br /><strong
+                "This is too dense now, but valuable for my job." <br /><strong
                   >Tactic:</strong
                 >
-                Curate cheat sheets, deeply technical step-by-step guides, or
-                lists of obscure tools. Bookmarks heavily influence algorithmic
-                reach over time.
+                Curate deep architectural step-by-step guides or tool lists.
               </p>
             </div>
           </div>
         </div>
-
-        <div class="bg-stone-800 text-stone-100 p-6 rounded-xl text-center">
-          <span class="text-3xl mb-3 block">&#8986;&#xFE0F;</span>
-          <h3 class="text-xl font-bold mb-2">The Dwell Time Imperative</h3>
-          <p class="max-w-2xl mx-auto text-sm text-stone-300">
-            X optimizes for time-in-app. Formatting matters immensely. Use
-            single-sentence paragraphs, ample whitespace, and visual breaks
-            (lists, emojis) to keep the user's eye moving down the screen
-            without feeling overwhelmed by a wall of text.
-          </p>
-        </div>
       </section>
 
+      <!-- SCALE SECTION -->
       <section id="scale" class="tab-content">
         <div class="mb-8">
           <h1 class="text-3xl font-extrabold text-stone-900 mb-2">
-            Systems & Scale: The Content Flywheel
+            Systems & Scale: The Flywheel
           </h1>
           <p class="text-lg text-stone-600">
-            Explore how prolific creators generate endless ideas and structure
-            their publishing cadence. This section visualizes the systematic
-            repurposing of core ideas.
+            How to generate endless ideas and structure your publishing cadence
+            without burning out.
           </p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
           <div
-            class="lg:col-span-2 bg-white p-6 rounded-xl border border-stone-200 shadow-sm flex flex-col justify-center items-center text-center"
+            class="lg:col-span-2 bg-white p-6 rounded-xl border border-stone-200 shadow-sm flex flex-col items-center"
           >
             <h2 class="text-xl font-bold mb-6 w-full text-left">
               The Spoke & Hub Model
             </h2>
-
-            <div class="relative w-64 h-64 mx-auto my-8">
+            <div class="relative w-64 h-64 mx-auto my-4">
               <div
-                class="flywheel-circle absolute inset-0 bg-stone-100 rounded-full border-4 border-dashed border-stone-300 flex items-center justify-center z-0"
+                class="flywheel-circle absolute inset-0 bg-stone-100 rounded-full border-4 border-dashed border-stone-300"
               ></div>
-
               <div
-                class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-emerald-700 text-white w-24 h-24 rounded-full flex items-center justify-center font-bold text-sm shadow-lg z-10 text-center p-2"
+                class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-emerald-700 text-white w-24 h-24 rounded-full flex items-center justify-center font-bold text-sm shadow-lg text-center p-2 z-10"
               >
-                Core Concept<br />(Blog/Podcast)
+                Core Concept<br />(Blog/Code)
               </div>
-
               <div
                 class="flywheel-circle absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white border-2 border-stone-800 text-stone-800 w-20 h-20 rounded-full flex flex-col items-center justify-center font-bold text-xs shadow z-20"
               >
-                <span>&#128220;</span>
-                <span>Mega Thread</span>
+                <span>&#128220;</span><span>Thread</span>
               </div>
               <div
                 class="flywheel-circle absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-1/2 bg-white border-2 border-stone-800 text-stone-800 w-20 h-20 rounded-full flex flex-col items-center justify-center font-bold text-xs shadow z-20"
               >
-                <span>&#128172;</span>
-                <span>3 Short Posts</span>
+                <span>&#128172;</span><span>3 Posts</span>
               </div>
               <div
-                class="flywheel-circle absolute top-1/2 left-0 transform -translate-x-1/2 -translate-y-1/2 bg-white border-2 border-stone-800 text-stone-800 w-20 h-20 rounded-full flex flex-col items-center justify-center font-bold text-xs shadow z-20 text-center p-1"
+                class="flywheel-circle absolute top-1/2 left-0 transform -translate-x-1/2 -translate-y-1/2 bg-white border-2 border-stone-800 text-stone-800 w-20 h-20 rounded-full flex flex-col items-center justify-center font-bold text-xs shadow z-20 p-1"
               >
-                <span>&#9889;</span>
-                <span>Contrarian Take</span>
+                <span>&#9889;</span><span>Hot Take</span>
               </div>
               <div
                 class="flywheel-circle absolute top-1/2 right-0 transform translate-x-1/2 -translate-y-1/2 bg-white border-2 border-stone-800 text-stone-800 w-20 h-20 rounded-full flex flex-col items-center justify-center font-bold text-xs shadow z-20"
               >
-                <span>&#128202;</span>
-                <span>Visual Model</span>
+                <span>&#128202;</span><span>Visual</span>
               </div>
             </div>
-
-            <p class="text-sm text-stone-500 mt-4">
-              Never create from scratch. 1 macro-asset yields 6+ micro-assets
-              for X. Rotate formats to bypass algorithm fatigue.
+            <p class="text-sm text-stone-500 mt-4 text-center">
+              Never create from scratch. 1 macro-asset yields 4+ micro-assets
+              for X.
             </p>
           </div>
 
@@ -632,79 +721,22 @@
             class="lg:col-span-3 bg-white p-6 rounded-xl border border-stone-200 shadow-sm"
           >
             <h2 class="text-xl font-bold mb-4">Content Lifespan by Format</h2>
-            <p class="text-sm text-stone-500 mb-6">
-              Understand how long different content types actively generate
-              impressions. Threads provide sustained ROI, while short posts
-              spike and die quickly.
-            </p>
             <div class="chart-container">
               <canvas id="lifespanChart"></canvas>
             </div>
           </div>
         </div>
-
-        <div
-          class="mt-8 bg-white p-6 rounded-xl border border-stone-200 shadow-sm"
-        >
-          <h2 class="text-xl font-bold mb-4">
-            A/B Testing Framework (Adaptation)
-          </h2>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="bg-stone-50 text-stone-600 text-sm">
-                  <th class="p-3 border-b border-stone-200">Variable</th>
-                  <th class="p-3 border-b border-stone-200">Test A</th>
-                  <th class="p-3 border-b border-stone-200">Test B</th>
-                  <th class="p-3 border-b border-stone-200">Metric to Watch</th>
-                </tr>
-              </thead>
-              <tbody class="text-sm">
-                <tr
-                  class="border-b border-stone-100 hover:bg-stone-50 transition"
-                >
-                  <td class="p-3 font-semibold text-stone-800">
-                    Hook Structure
-                  </td>
-                  <td class="p-3">Negative framing ("Why X fails")</td>
-                  <td class="p-3">Positive framing ("How to build X")</td>
-                  <td class="p-3 text-emerald-600 font-mono">
-                    Detail Expands / Impressions
-                  </td>
-                </tr>
-                <tr
-                  class="border-b border-stone-100 hover:bg-stone-50 transition"
-                >
-                  <td class="p-3 font-semibold text-stone-800">Formatting</td>
-                  <td class="p-3">Standard paragraph blocks</td>
-                  <td class="p-3">Single sentences with line breaks</td>
-                  <td class="p-3 text-emerald-600 font-mono">
-                    Dwell Time / Read-through rate
-                  </td>
-                </tr>
-                <tr class="hover:bg-stone-50 transition">
-                  <td class="p-3 font-semibold text-stone-800">Visuals</td>
-                  <td class="p-3">No image (text only)</td>
-                  <td class="p-3">Custom architecture diagram</td>
-                  <td class="p-3 text-emerald-600 font-mono">
-                    Reposts & Bookmarks
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
       </section>
 
+      <!-- ROADMAP SECTION -->
       <section id="roadmap" class="tab-content">
         <div class="mb-8">
           <h1 class="text-3xl font-extrabold text-stone-900 mb-2">
-            The First 30 Days: Execution Roadmap
+            30-Day Execution Roadmap
           </h1>
           <p class="text-lg text-stone-600">
-            A strict, actionable cadence to break the cold-start problem, build
-            initial data points, and establish an architectural voice. Hover
-            over days for specific instructions.
+            A strict cadence to break the cold-start problem and establish your
+            voice. Hover over cards for details.
           </p>
         </div>
 
@@ -712,9 +744,7 @@
           <div
             class="col-span-full mb-2 border-b border-stone-300 pb-2 flex justify-between"
           >
-            <span class="font-bold text-stone-800"
-              >Week 1: Calibration & Networking</span
-            >
+            <span class="font-bold text-stone-800">Week 1: Calibration</span>
             <span class="text-sm text-stone-500"
               >Goal: 50 High-Signal Replies</span
             >
@@ -730,12 +760,11 @@
             <div
               class="absolute inset-0 bg-stone-900 text-white p-3 rounded-lg opacity-0 group-hover:opacity-100 transition duration-300 z-10 text-xs flex items-center justify-center text-center"
             >
-              Update bio: Clear value prop, credibility metric, professional
-              photo.
+              Update bio: Clear value prop, credibility metric.
             </div>
           </div>
           <div
-            class="bg-white border border-stone-200 p-3 rounded-lg shadow-sm group hover:border-emerald-500 hover:shadow-md transition relative"
+            class="bg-white border border-stone-200 p-3 rounded-lg shadow-sm group hover:border-emerald-500 hover:shadow-md transition relative lg:col-span-2"
           >
             <span class="text-xs font-bold text-stone-400 block mb-1"
               >Day 2-3</span
@@ -744,8 +773,8 @@
             <div
               class="absolute inset-0 bg-stone-900 text-white p-3 rounded-lg opacity-0 group-hover:opacity-100 transition duration-300 z-10 text-xs flex items-center justify-center text-center"
             >
-              Leave 10 thoughtful replies on bigger accounts in your niche. Zero
-              original posts.
+              Leave 10 thoughtful replies on bigger accounts. Zero original
+              posts.
             </div>
           </div>
           <div
@@ -754,13 +783,11 @@
             <span class="text-xs font-bold text-emerald-600 block mb-1"
               >Day 4</span
             >
-            <h4 class="font-bold text-sm text-stone-800">
-              Post 1: Short Observation
-            </h4>
+            <h4 class="font-bold text-sm text-stone-800">Post 1: Short Fact</h4>
             <div
               class="absolute inset-0 bg-stone-900 text-white p-3 rounded-lg opacity-0 group-hover:opacity-100 transition duration-300 z-10 text-xs flex items-center justify-center text-center"
             >
-              Share 1 counter-intuitive engineering truth (under 280 chars).
+              Share 1 counter-intuitive engineering truth.
             </div>
           </div>
           <div
@@ -773,7 +800,7 @@
             <div
               class="absolute inset-0 bg-stone-900 text-white p-3 rounded-lg opacity-0 group-hover:opacity-100 transition duration-300 z-10 text-xs flex items-center justify-center text-center"
             >
-              Reply to anyone who engaged. Continue replying to large accounts.
+              Reply to anyone who engaged. Continue networking.
             </div>
           </div>
           <div
@@ -783,13 +810,12 @@
               >Day 6-7</span
             >
             <h4 class="font-bold text-sm text-stone-800">
-              Post 2: The Origin Story Thread
+              Post 2: Origin Thread
             </h4>
             <div
               class="absolute inset-0 bg-stone-900 text-white p-3 rounded-lg opacity-0 group-hover:opacity-100 transition duration-300 z-10 text-xs flex items-center justify-center text-center"
             >
-              5-part thread: A major technical failure you survived and what it
-              taught you. (Use Hero's Journey framework).
+              5-part thread: A major technical failure you survived.
             </div>
           </div>
 
@@ -799,75 +825,33 @@
             <span class="font-bold text-stone-800"
               >Week 2-3: The Value Phase</span
             >
-            <span class="text-sm text-stone-500"
-              >Goal: Establish Domain Authority</span
-            >
           </div>
 
           <div class="col-span-full grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="bg-stone-800 text-white p-5 rounded-xl">
-              <h4 class="font-bold text-emerald-400 mb-2">
-                Mondays: The Tactical Thread
-              </h4>
+              <h4 class="font-bold text-emerald-400 mb-2">Mondays (8 AM)</h4>
               <p class="text-sm text-stone-300">
-                Deep dive into a specific architectural pattern or leadership
-                framework. Highly book-markable. Structure: Hook -> Context -> 3
-                Steps -> Conclusion.
+                <strong>The Tactical Thread.</strong> Deep dive into an
+                architectural pattern. Structure: Hook -> Context -> 3 Steps ->
+                Conclusion.
               </p>
             </div>
             <div class="bg-stone-800 text-white p-5 rounded-xl">
               <h4 class="font-bold text-emerald-400 mb-2">
-                Wednesdays: The Visual Mental Model
+                Wednesdays (12 PM)
               </h4>
               <p class="text-sm text-stone-300">
-                Share a screenshot of a diagram or code snippet. Explain a
-                complex concept simply. High likelihood of reposts.
+                <strong>Visual Mental Model.</strong> Share a snippet or
+                diagram. Explain a complex concept simply.
               </p>
             </div>
             <div class="bg-stone-800 text-white p-5 rounded-xl">
-              <h4 class="font-bold text-emerald-400 mb-2">
-                Fridays: The Contrarian Take
-              </h4>
+              <h4 class="font-bold text-emerald-400 mb-2">Fridays (9 AM)</h4>
               <p class="text-sm text-stone-300">
-                Respectfully challenge an industry norm (e.g., "Stop using
-                Kubernetes for your MVP"). Drives high reply count and debate.
+                <strong>Contrarian Take.</strong> Respectfully challenge an
+                industry norm to drive debates and replies.
               </p>
             </div>
-          </div>
-
-          <div
-            class="col-span-full mt-4 mb-2 border-b border-stone-300 pb-2 flex justify-between"
-          >
-            <span class="font-bold text-stone-800"
-              >Week 4: Analyze & Iterate</span
-            >
-            <span class="text-sm text-stone-500">Goal: Systematize Output</span>
-          </div>
-
-          <div
-            class="col-span-full bg-amber-50 border border-amber-200 p-5 rounded-xl text-stone-800"
-          >
-            <h4 class="font-bold text-lg text-amber-900 mb-2 flex items-center">
-              <span class="mr-2">&#128269;</span> The 30-Day Audit
-            </h4>
-            <p class="text-sm mb-4">
-              Pull your analytics. You are looking for anomalies, not sheer
-              volume.
-            </p>
-            <ul class="text-sm space-y-2 list-disc list-inside">
-              <li>
-                Which thread generated the most <strong>Bookmarks</strong>? Make
-                this your core pillar topic.
-              </li>
-              <li>
-                Which short post generated the most <strong>Replies</strong>?
-                Expand this into a thread next week.
-              </li>
-              <li>
-                Identify your top 3 performing hooks. Create templates based on
-                their exact structure.
-              </li>
-            </ul>
           </div>
         </div>
       </section>
@@ -875,6 +859,7 @@
 
     <script>
       document.addEventListener("DOMContentLoaded", () => {
+        // Tab Navigation Logic
         const navBtns = document.querySelectorAll(".nav-btn");
         const tabContents = document.querySelectorAll(".tab-content");
 
@@ -898,13 +883,12 @@
             const targetId = btn.getAttribute("data-target");
             tabContents.forEach((tc) => {
               tc.classList.remove("active");
-              if (tc.id === targetId) {
-                tc.classList.add("active");
-              }
+              if (tc.id === targetId) tc.classList.add("active");
             });
           });
         });
 
+        // Framework Inner Tabs Logic
         const fwBtns = document.querySelectorAll(".framework-tab");
         const fwContents = document.querySelectorAll(".framework-content");
 
@@ -930,13 +914,13 @@
             const targetFw = btn.getAttribute("data-fw");
             fwContents.forEach((content) => {
               content.classList.add("hidden");
-              if (content.id === "fw-" + targetFw) {
+              if (content.id === "fw-" + targetFw)
                 content.classList.remove("hidden");
-              }
             });
           });
         });
 
+        // Chart Configurations
         const commonOptions = {
           responsive: true,
           maintainAspectRatio: false,
@@ -951,17 +935,15 @@
           },
         };
 
-        const ctxMix = document
-          .getElementById("contentMixChart")
-          .getContext("2d");
-        new Chart(ctxMix, {
+        // 1. Content Mix Chart
+        new Chart(document.getElementById("contentMixChart").getContext("2d"), {
           type: "doughnut",
           data: {
             labels: [
-              "Actionable Threads (Depth)",
-              "Short Contrarian Takes (Reach)",
-              "Visual Architecture (Shares)",
-              "Personal Journey/Culture (Trust)",
+              "Actionable Threads",
+              "Short Takes",
+              "Visual Architecture",
+              "Personal/Culture",
             ],
             datasets: [
               {
@@ -975,12 +957,12 @@
           options: { ...commonOptions, cutout: "65%" },
         });
 
-        const ctxAlgo = document.getElementById("algoChart").getContext("2d");
-        new Chart(ctxAlgo, {
+        // 2. Algorithm Chart
+        new Chart(document.getElementById("algoChart").getContext("2d"), {
           type: "bar",
           data: {
             labels: [
-              "Passive Like",
+              "Like",
               "Profile Click",
               "Link Click",
               "Retweet",
@@ -989,7 +971,7 @@
             ],
             datasets: [
               {
-                label: "Estimated Algorithmic Value Multiplier",
+                label: "Algorithmic Multiplier",
                 data: [1, 2, 5, 20, 30, 40],
                 backgroundColor: [
                   "#d6d3d1",
@@ -1013,13 +995,11 @@
           },
         });
 
-        const ctxLifespan = document
-          .getElementById("lifespanChart")
-          .getContext("2d");
-        new Chart(ctxLifespan, {
+        // 3. Lifespan Chart
+        new Chart(document.getElementById("lifespanChart").getContext("2d"), {
           type: "line",
           data: {
-            labels: ["Hour 1", "Hour 12", "Day 1", "Day 3", "Day 7", "Day 30"],
+            labels: ["Hr 1", "Hr 12", "Day 1", "Day 3", "Day 7", "Day 30"],
             datasets: [
               {
                 label: "Short Text Post",
@@ -1042,10 +1022,56 @@
             scales: {
               y: {
                 beginAtZero: true,
-                title: { display: true, text: "Relative Impression Volume" },
+                title: { display: true, text: "Impression Volume" },
                 grid: { color: "#f5f5f4" },
               },
               x: { grid: { display: false } },
+            },
+          },
+        });
+
+        // 4. Timing Radar/Bar Chart (NEW)
+        new Chart(document.getElementById("timingChart").getContext("2d"), {
+          type: "radar",
+          data: {
+            labels: ["6 AM", "9 AM", "12 PM", "3 PM", "6 PM", "9 PM"],
+            datasets: [
+              {
+                label: "Weekday Engagement (Tech)",
+                data: [30, 90, 75, 40, 60, 85],
+                fill: true,
+                backgroundColor: "rgba(4, 120, 87, 0.2)",
+                borderColor: "rgb(4, 120, 87)",
+                pointBackgroundColor: "rgb(4, 120, 87)",
+                pointBorderColor: "#fff",
+                pointHoverBackgroundColor: "#fff",
+                pointHoverBorderColor: "rgb(4, 120, 87)",
+              },
+              {
+                label: "Weekend Engagement (Tech)",
+                data: [50, 95, 60, 30, 40, 60],
+                fill: true,
+                backgroundColor: "rgba(217, 119, 6, 0.2)",
+                borderColor: "rgb(217, 119, 6)",
+                pointBackgroundColor: "rgb(217, 119, 6)",
+                pointBorderColor: "#fff",
+                pointHoverBackgroundColor: "#fff",
+                pointHoverBorderColor: "rgb(217, 119, 6)",
+              },
+            ],
+          },
+          options: {
+            ...commonOptions,
+            scales: {
+              r: {
+                angleLines: { color: "#e7e5e4" },
+                grid: { color: "#e7e5e4" },
+                pointLabels: {
+                  font: { family: "-apple-system, sans-serif" },
+                  color: "#44403c",
+                },
+                ticks: { display: false }, // Hide numbers to keep it clean
+              },
             },
           },
         });
